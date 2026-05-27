@@ -1,7 +1,7 @@
 return {
   {
     "stevearc/conform.nvim",
-    event = 'BufWritePre',
+    event = "BufWritePre",
     opts = require "configs.conform",
   },
 
@@ -14,15 +14,9 @@ return {
 
   {
     import = "nvchad.blink.lazyspec",
-    opts = { "lsp", "path" },
-  },
-
-  {
-    "kiddos/gemini.nvim",
-    config = function()
-      require("gemini").setup()
-    end,
-    lazy = false,
+    opts = {
+      sources = { "lsp", "path" },
+    },
   },
   -- {
   -- 	"nvim-treesitter/nvim-treesitter",

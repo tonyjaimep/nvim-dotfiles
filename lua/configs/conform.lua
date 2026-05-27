@@ -1,16 +1,24 @@
 local options = {
   formatters_by_ft = {
     lua = { "stylua" },
-    javascript = { "eslint_d", "prettier" },
-    javascriptreact = { "eslint_d", "prettier" },
-    typescript = { "eslint_d", "prettier" },
-    typescriptreact = { "eslint_d", "prettier" }
+    javascript = { "eslint_d", "prettierd" },
+    javascriptreact = { "eslint_d", "prettierd" },
+    typescript = { "eslint_d", "prettierd" },
+    typescriptreact = { "eslint_d", "prettierd" },
+    rust = { "rustfmt" },
+    cpp = { "clang-format" },
+    c = { "clang-format" }
   },
 
   format_on_save = {
-    -- These options will be passed to conform.format()
     timeout_ms = 500,
-    lsp_fallback = true,
+    lsp_format = "fallback"
+  },
+
+  format_after_save = {
+    async = true,
+    timeout_ms = 500,
+    lsp_format = "fallback",
   },
 }
 
